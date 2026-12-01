@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light dark}body{margin:0}</style>
+<title>لمّة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* Layout: deep teal masthead with a Rub el Hizb mark, a four-way game switcher, then one play card at a time. */
+:root {
+  --bg: #EEF3F2;
+  --surface: #FFFFFF;
+  --surface-2: #F4F8F7;
+  --fg: #10242A;
+  --muted: #546A6F;
+  --line: #D2DEDD;
+  --accent: #0E7C7B;
+  --accent-fg: #FFFFFF;
+  --accent-soft: #D9EFED;
+  --amber: #E39A2D;
+  --good: #1C7C4E;
+  --good-soft: #DAF0E4;
+  --bad: #B63D29;
+  --bad-soft: #F7E0DA;
+  --hero-bg: #0B4B53;
+  --hero-fg: #ECF8F6;
+  --hero-muted: #A9CFCB;
+  --display: 'Reem Kufi', 'Segoe UI', Tahoma, 'Noto Naskh Arabic', sans-serif;
+  --body: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, 'Noto Naskh Arabic', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1A1E;
+    --surface: #13262B;
+    --surface-2: #192F35;
+    --fg: #E6F0EF;
+    --muted: #93AAAE;
+    --line: #27414A;
+    --accent: #3DB8AE;
+    --accent-fg: #06201F;
+    --accent-soft: #17383A;
+    --amber: #F0B34F;
+    --good: #4DC48A;
+    --good-soft: #143627;
+    --bad: #F08A76;
+    --bad-soft: #3E1F19;
+    --hero-bg: #081F24;
+    --hero-fg: #E6F4F2;
+    --hero-muted: #8FB8B4;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1A1E;
+  --surface: #13262B;
+  --surface-2: #192F35;
+  --fg: #E6F0EF;
+  --muted: #93AAAE;
+  --line: #27414A;
+  --accent: #3DB8AE;
+  --accent-fg: #06201F;
+  --accent-soft: #17383A;
+  --amber: #F0B34F;
+  --good: #4DC48A;
+  --good-soft: #143627;
+  --bad: #F08A76;
+  --bad-soft: #3E1F19;
+  --hero-bg: #081F24;
+  --hero-fg: #E6F4F2;
+  --hero-muted: #8FB8B4;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  padding-block: 0 2.5rem;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.wrap {
+  width: 100%;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* masthead */
+.hero {
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1.75rem);
+  padding-bottom: 1.75rem;
+}
+.brand { display: flex; align-items: center; gap: .9rem; }
+.brand h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 9vw, 3.6rem);
+  line-height: 1.15;
+  margin: 0;
+}
+.mark { width: 3rem; height: 3rem; flex: none; color: var(--amber); }
+.tag { margin: .6rem 0 0; color: var(--hero-muted); max-width: 32rem; text-wrap: balance; }
+
+/* switcher */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: .6rem;
+  margin-block: 1.25rem;
+}
+.tab {
+  display: flex;
+  flex-direction: column;
+  padding: .65rem .9rem;
+  min-height: 3.6rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+  line-height: 1.5;
+}
+.tab b { font-family: var(--display); font-weight: 500; font-size: 1.05rem; }
+.tab span { font-size: .85rem; color: var(--muted); }
+.tab:hover { border-color: var(--accent); }
+.tab[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.tab[aria-current="page"] span { color: inherit; opacity: .85; }
+
+/* play card */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.25rem;
+  min-width: 0;
+}
+.eyebrow { margin: 0; color: var(--muted); font-size: .9rem; }
+.panel h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.65rem;
+  line-height: 1.35;
+  margin: .2rem 0 .4rem;
+  text-wrap: balance;
+}
+.intro { margin: 0; color: var(--muted); }
+.meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.1rem; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; margin-top: .4rem; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); transition: width .25s; }
+.q {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.3rem;
+  line-height: 1.55;
+  margin: 1.25rem 0 1rem;
+  text-wrap: balance;
+}
+
+.options { display: grid; gap: .6rem; }
+.opt {
+  font: inherit;
+  color: var(--fg);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: .75rem 1rem;
+  min-height: 3rem;
+  text-align: start;
+  cursor: pointer;
+}
+.opt:hover:not([disabled]) { border-color: var(--accent); }
+.opt[disabled] { cursor: default; }
+.opt.correct { background: var(--good-soft); border-color: var(--good); }
+.opt.wrong { background: var(--bad-soft); border-color: var(--bad); }
+.fact { margin: 1rem 0 0; padding: .8rem 1rem; background: var(--accent-soft); border-radius: 12px; font-size: .98rem; }
+
+.btn {
+  font: inherit;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: .5rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover:not([disabled]) { border-color: var(--accent); }
+.btn[disabled] { opacity: .45; cursor: default; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn.ghost { background: transparent; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+
+/* result + share */
+.headline { font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1.35; margin: .3rem 0 .4rem; text-wrap: balance; }
+.detail { margin: 0; }
+.best { margin: .5rem 0 0; color: var(--muted); font-size: .92rem; }
+.sharebox { margin-top: 1.25rem; padding: .8rem 1rem; border: 1px dashed var(--line); border-radius: 12px; background: var(--surface-2); }
+.sharelabel { margin: 0 0 .3rem; color: var(--muted); font-size: .85rem; }
+.sharetext { display: block; white-space: pre-line; user-select: all; -webkit-user-select: all; }
+
+/* scramble */
+.clue { margin: 1.1rem 0 0; font-weight: 500; }
+.slots, .tiles { display: flex; flex-wrap: wrap; gap: .5rem; }
+.slots { margin: 1rem 0; }
+.slot, .tile {
+  width: 3.2rem;
+  height: 3.6rem;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--fg);
+  border-radius: 12px;
+  padding: 0;
+}
+.slot { border: 2px dashed var(--line); background: var(--surface-2); }
+button.slot { border: 2px solid var(--accent); background: var(--surface); cursor: pointer; }
+.slots.ok .slot { border-color: var(--good); background: var(--good-soft); }
+.slots.no .slot { border-color: var(--bad); background: var(--bad-soft); animation: shake .3s; }
+.tile { border: 1px solid var(--accent); background: var(--accent-soft); cursor: pointer; }
+.tile[disabled] { opacity: .25; cursor: default; }
+.status { margin: .9rem 0 0; min-height: 1.7em; font-weight: 500; }
+.status.good { color: var(--good); }
+.status.bad { color: var(--bad); }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+/* guess */
+.pips { display: flex; gap: .35rem; align-items: center; }
+.pip { width: .7rem; height: .7rem; border-radius: 50%; background: var(--accent); }
+.pip.used { background: var(--line); }
+.gform { display: flex; gap: .6rem; margin-top: 1rem; }
+.gform input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 1.3rem;
+  text-align: center;
+  min-height: 3.2rem;
+  padding: .3rem .8rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+.hist { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.chip { padding: .15rem .8rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.chip.hot { border-color: var(--bad); color: var(--bad); }
+.chip.warm { border-color: var(--amber); }
+
+.foot { margin-top: 1.25rem; color: var(--muted); font-size: .88rem; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 1rem);
+  background: var(--fg);
+  color: var(--bg);
+  padding: .55rem 1.1rem;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  z-index: 20;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 420px) {
+  .panel { padding: 1rem; }
+  .headline { font-size: 1.7rem; }
+  .slot, .tile { width: 2.9rem; height: 3.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div class="app" dir="rtl" lang="ar">
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="9" y="9" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3"/>
+          <rect x="9" y="9" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(45 24 24)"/>
+        </svg>
+        <h1>لمّة</h1>
+      </div>
+      <p class="tag">ألعاب خفيفة وأسئلة سريعة. خلّصها بدقيقتين وشاركها مع أصحابك.</p>
+    </div>
+  </header>
+
+  <nav class="wrap tabs" aria-label="الألعاب">
+    <a class="tab" data-game="personality" href="#personality"><b>أي مشروب أنت؟</b><span>اختبار شخصية · 5 أسئلة</span></a>
+    <a class="tab" data-game="quiz" href="#quiz"><b>تحدي المعلومات</b><span>8 أسئلة · درجة من 8</span></a>
+    <a class="tab" data-game="scramble" href="#scramble"><b>فكّ الحروف</b><span>6 كلمات مبعثرة</span></a>
+    <a class="tab" data-game="guess" href="#guess"><b>خمّن الرقم</b><span>من 1 إلى 100 · 7 محاولات</span></a>
+  </nav>
+
+  <main class="wrap">
+    <section class="game" data-game="personality"><div class="panel"></div></section>
+    <section class="game" data-game="quiz" hidden><div class="panel"></div></section>
+    <section class="game" data-game="scramble" hidden><div class="panel"></div></section>
+    <section class="game" data-game="guess" hidden><div class="panel"></div></section>
+    <p class="foot">كل نتيجة بتطلع معها زر مشاركة على واتساب وزر نسخ. أفضل نتائجك بتنحفظ على جهازك فقط.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function () {
+  document.documentElement.lang = 'ar';
+  document.documentElement.dir = 'rtl';
+
+  /* ---------- helpers ---------- */
+  function h(tag, props) {
+    var el = document.createElement(tag);
+    if (props) Object.keys(props).forEach(function (k) {
+      var v = props[k];
+      if (k === 'class') el.className = v;
+      else if (k === 'style') Object.assign(el.style, v);
+      else if (k.indexOf('on') === 0) el.addEventListener(k.slice(2), v);
+      else if (v === true) el.setAttribute(k, '');
+      else if (v !== false && v != null) el.setAttribute(k, v);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var kids = [].concat(arguments[i]);
+      kids.forEach(function (kid) {
+        if (kid == null || kid === false) return;
+        el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+      });
+    }
+    return el;
+  }
+  function mount(root) {
+    var kids = [];
+    for (var i = 1; i < arguments.length; i++) kids = kids.concat(arguments[i]);
+    root.replaceChildren.apply(root, kids.filter(Boolean));
+  }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem('lamma:' + k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem('lamma:' + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var toastTimer;
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1800);
+  }
+  function copyText(text, box) {
+    function fallback() {
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(box);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      } catch (e) {}
+      toast('حدّد النص وانسخه');
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { toast('تم النسخ'); }, fallback);
+    } catch (e) { fallback(); }
+  }
+  function recordBest(key, val, higherIsBetter, fmt) {
+    var prev = store.get(key);
+    var better = prev == null || (higherIsBetter ? val > prev : val < prev);
+    if (better) store.set(key, val);
+    if (better && prev != null) return 'رقم قياسي جديد لك.';
+    return 'أفضل نتيجة لك: ' + fmt(better ? val : prev);
+  }
+  function head(eyebrow, title, intro) {
+    return [h('p', { class: 'eyebrow' }, eyebrow), h('h2', null, title), intro ? h('p', { class: 'intro' }, intro) : null];
+  }
+  function progress(i, n) {
+    return [
+      h('div', { class: 'meta' }, h('span', null, 'سؤال ' + (i + 1) + ' من ' + n)),
+      h('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': n, 'aria-valuenow': i + 1 },
+        h('i', { style: { width: ((i + 1) / n * 100) + '%' } }))
+    ];
+  }
+  function shareCard(o) {
+    var box = h('span', { class: 'sharetext' }, o.text);
+    return h('div', { class: 'result' },
+      h('p', { class: 'eyebrow' }, o.eyebrow),
+      h('h2', { class: 'headline' }, o.headline),
+      o.detail ? h('p', { class: 'detail' }, o.detail) : null,
+      o.best ? h('p', { class: 'best' }, o.best) : null,
+      h('div', { class: 'sharebox' },
+        h('p', { class: 'sharelabel' }, 'نص المشاركة'),
+        box),
+      h('div', { class: 'actions' },
+        h('a', { class: 'btn primary', href: 'https://wa.me/?text=' + encodeURIComponent(o.text), target: '_blank', rel: 'noopener' }, 'شارك على واتساب'),
+        h('button', { class: 'btn', type: 'button', onclick: function () { copyText(o.text, box); } }, 'انسخ النتيجة'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: o.again }, 'العب مرة ثانية')
+      )
+    );
+  }
+
+  /* ---------- 1. personality ---------- */
+  var DRINKS = {
+    qahwa: { name: 'قهوة عربية', tag: 'الهادئ الموزون', desc: 'قليل الكلام وكلمتك محسوبة. الناس بتحس بالطمأنينة جنبك لأنك بتسمع أكثر ما بتحكي، ورأيك بيوزن عندهم.' },
+    shai: { name: 'شاي بالميرمية', tag: 'الدافي اللمّام', desc: 'بيتك مفتوح وقلبك أوسع. بتحب الناس حواليك، وبتعرف تخلي أي جلسة أحلى وأدفى.' },
+    limon: { name: 'ليمون بالنعنع', tag: 'المنعش المغامر', desc: 'طاقتك بتعدي على اللي حواليك. بتحب الحركة والمفاجآت، وبتحوّل أي يوم عادي لقصة بتنحكى.' },
+    sous: { name: 'عرق سوس', tag: 'الفضولي المختلف', desc: 'ذوقك مش زي الكل، وهذا سر حلاوتك. بتحب تجرب وتكتشف، وأفكارك بتفاجئ اللي حواليك.' }
+  };
+  var PQ = [
+    { q: 'ليلة الجمعة، وين بتكون؟', a: [
+      ['ببيتي، بهدوء وبدون مواعيد', 'qahwa'], ['عندي لمّة عيلة وصحون ما بتخلص', 'shai'],
+      ['في طلعة مفاجئة على آخر لحظة', 'limon'], ['في مكان جديد ما جربته قبل', 'sous']] },
+    { q: 'أول شي بتعمله الصبح؟', a: [
+      ['بقعد دقيقتين بصمت قبل ما يبلش اليوم', 'qahwa'], ['بصبّح على أهلي وأصحابي', 'shai'],
+      ['بطلع من البيت بنشاط وسرعة', 'limon'], ['بقرأ أو بسمع شي جديد', 'sous']] },
+    { q: 'أصحابك بيوصفوك بأنك:', a: [
+      ['الرزين اللي بيعرف يسمع', 'qahwa'], ['اللي بيجمع الكل', 'shai'],
+      ['اللي بيضحّك الكل', 'limon'], ['اللي دايماً عنده فكرة غريبة', 'sous']] },
+    { q: 'لما تتضايق، شو بتعمل؟', a: [
+      ['بنعزل شوي وبرتّب أفكاري', 'qahwa'], ['بحكي مع حدا بثق فيه', 'shai'],
+      ['بغيّر جو وبمشي', 'limon'], ['بنشغل بمشروع أو هواية', 'sous']] },
+    { q: 'رحلتك المثالية؟', a: [
+      ['كوخ بالجبل مع كتاب', 'qahwa'], ['مخيم مع العيلة وسهرة نار', 'shai'],
+      ['مغامرة بوادي رم أو غوص بالعقبة', 'limon'], ['مدينة جديدة بأزقتها وأسواقها', 'sous']] }
+  ];
+  function renderPersonality(root) {
+    var i = 0, score = { qahwa: 0, shai: 0, limon: 0, sous: 0 };
+    function question() {
+      var item = PQ[i];
+      mount(root,
+        head('اختبار شخصية · 5 أسئلة', 'أي مشروب أردني أنت؟', i === 0 ? 'جاوب بسرعة وبدون تفكير زايد، أول إحساس هو الأصدق.' : null),
+        progress(i, PQ.length),
+        h('p', { class: 'q' }, item.q),
+        h('div', { class: 'options' }, shuffle(item.a).map(function (opt) {
+          return h('button', { class: 'opt', type: 'button', onclick: function () { score[opt[1]]++; next(); } }, opt[0]);
+        }))
+      );
+    }
+    function next() {
+      i++;
+      if (i < PQ.length) return question();
+      var keys = Object.keys(DRINKS), top = keys[0];
+      keys.forEach(function (k) { if (score[k] > score[top]) top = k; });
+      var d = DRINKS[top];
+      mount(root, shareCard({
+        eyebrow: 'نتيجتك في «أي مشروب أردني أنت؟»',
+        headline: 'أنت: ' + d.name,
+        detail: d.tag + '. ' + d.desc,
+        text: 'اختبار «أي مشروب أردني أنت؟» على لمّة\nطلعت: ' + d.name + '، ' + d.tag + '\nجرّب وقلّي شو طلع معك!',
+        again: function () { renderPersonality(root); }
+      }));
+    }
+    question();
+  }
+
+  /* ---------- 2. knowledge quiz ---------- */
+  var QZ = [
+    { q: 'أي مدينة أثرية تُعرف بالمدينة الوردية؟', a: ['البتراء', 'جرش', 'أم قيس', 'مأدبا'], fact: 'نُحتت البتراء في الصخر الوردي وكانت عاصمة الأنباط.' },
+    { q: 'أي وادٍ في جنوب الأردن يُلقّب بوادي القمر؟', a: ['وادي رم', 'وادي الموجب', 'وادي السير', 'وادي عربة'], fact: 'اللقب جاء من مناظره الصخرية والرملية التي تشبه سطح القمر.' },
+    { q: 'ما أخفض منطقة على سطح اليابسة؟', a: ['البحر الميت', 'البحر الأحمر', 'بحيرة طبريا', 'وادي عربة'], fact: 'شاطئ البحر الميت يقع على أكثر من 400 متر تحت مستوى سطح البحر.' },
+    { q: 'أي كوكب يُلقّب بالكوكب الأحمر؟', a: ['المريخ', 'الزهرة', 'عطارد', 'زحل'], fact: 'لونه الأحمر من أكسيد الحديد في تربته.' },
+    { q: 'ما أكبر محيط على الأرض؟', a: ['الهادئ', 'الأطلسي', 'الهندي', 'المتجمد الشمالي'], fact: 'المحيط الهادئ يغطي نحو ثلث سطح الكوكب.' },
+    { q: 'ما أكبر كوكب في المجموعة الشمسية؟', a: ['المشتري', 'زحل', 'نبتون', 'الأرض'], fact: 'حجمه يتّسع لأكثر من ألف كوكب بحجم الأرض.' },
+    { q: 'ما أسرع حيوان بري؟', a: ['الفهد', 'الأسد', 'النمر', 'الغزال'], fact: 'الفهد يصل إلى نحو 100 كم/س في ثوانٍ قليلة.' },
+    { q: 'كم عدد حروف اللغة العربية؟', a: ['28', '26', '30', '32'], fact: 'ثمانية وعشرون حرفاً، من الألف إلى الياء.' }
+  ];
+  function renderQuiz(root) {
+    var qs = shuffle(QZ), i = 0, score = 0;
+    function question() {
+      var item = qs[i], answered = false;
+      var opts = shuffle(item.a);
+      var area = h('div');
+      var buttons = opts.map(function (text) {
+        return h('button', { class: 'opt', type: 'button', onclick: function () { pick(text, this); } }, text);
+      });
+      function pick(text, btn) {
+        if (answered) return;
+        answered = true;
+        var ok = text === item.a[0];
+        if (ok) score++;
+        buttons.forEach(function (b) {
+          b.disabled = true;
+          if (b.textContent === item.a[0]) b.classList.add('correct');
+        });
+        if (!ok) btn.classList.add('wrong');
+        var last = i === qs.length - 1;
+        area.replaceChildren(
+          h('p', { class: 'fact' }, (ok ? 'صح. ' : 'مو هيك. الجواب: ' + item.a[0] + '. ') + item.fact),
+          h('div', { class: 'actions' },
+            h('button', { class: 'btn primary', type: 'button', onclick: function () { i++; last ? finish() : question(); } }, last ? 'اعرض النتيجة' : 'السؤال التالي'))
+        );
+      }
+      mount(root,
+        head('تحدي المعلومات · 8 أسئلة', 'كم بتعرف؟', i === 0 ? 'سؤال واحد بكل مرة، وبعد كل جواب معلومة صغيرة.' : null),
+        progress(i, qs.length),
+        h('p', { class: 'q' }, item.q),
+        h('div', { class: 'options' }, buttons),
+        area
+      );
+    }
+    function finish() {
+      var n = qs.length;
+      var title = score >= 7 ? 'موسوعة متنقلة' : score >= 5 ? 'معلوماتك ممتازة' : score >= 3 ? 'مستواك مقبول' : 'جرّب مرة ثانية';
+      var best = recordBest('quiz', score, true, function (v) { return v + ' من ' + n; });
+      mount(root, shareCard({
+        eyebrow: 'نتيجتك في تحدي المعلومات',
+        headline: score + ' من ' + n,
+        detail: title + '.',
+        best: best,
+        text: 'تحدي المعلومات على لمّة\nجبت ' + score + ' من ' + n + ' (' + title + ')\nبتقدر تتفوق عليّ؟',
+        again: function () { renderQuiz(root); }
+      }));
+    }
+    question();
+  }
+
+  /* ---------- 3. word scramble ---------- */
+  var WORDS = [
+    { w: 'زيتون', hint: 'شجرة معمّرة يُعصر ثمرها' },
+    { w: 'كتاب', hint: 'بتقرأ فيه' },
+    { w: 'مطار', hint: 'بتسافر منه بالطيارة' },
+    { w: 'شمعة', hint: 'بتضوي لما تنقطع الكهرباء' },
+    { w: 'نعناع', hint: 'عشبة بتنحط على الشاي والليمون' },
+    { w: 'صحراء', hint: 'مساحة رملية واسعة وقليلة المياه' }
+  ];
+  function renderScramble(root) {
+    var words = shuffle(WORDS), i = 0, pts = 0, solved = 0, MAXP = words.length * 3;
+    function wordScreen() {
+      var item = words[i], letters = Array.from(item.w), n = letters.length;
+      var tiles, tries = 0;
+      do { tiles = shuffle(letters.map(function (_, k) { return k; })); tries++; }
+      while (tries < 30 && !tiles.some(function (t, k) { return letters[t] !== letters[k]; }));
+      var placed = [], hints = 0, done = false, skipped = false;
+
+      function draw() {
+        var full = placed.length === n;
+        var answer = placed.map(function (t) { return letters[t]; }).join('');
+        var correct = full && answer === item.w;
+        if (correct && !done) { done = true; solved++; pts += Math.max(1, 3 - hints); }
+        var gained = Math.max(1, 3 - hints);
+        var slotEls = [];
+        for (var k = 0; k < n; k++) {
+          if (k < placed.length) {
+            slotEls.push(h('button', { class: 'slot', type: 'button', 'aria-label': 'احذف الحرف', disabled: done,
+              onclick: (function (idx) { return function () { placed.splice(idx, 1); draw(); }; })(k) }, letters[placed[k]]));
+          } else slotEls.push(h('span', { class: 'slot empty' }));
+        }
+        var last = i === words.length - 1;
+        var status = done ? h('p', { class: 'status good' }, 'صح! +' + gained + ' نقطة')
+          : (full ? h('p', { class: 'status bad' }, 'مو هيك، غيّر الترتيب.') : h('p', { class: 'status' }, ''));
+        mount(root,
+          head('فكّ الحروف · 6 كلمات', 'رتّب الحروف', i === 0 && placed.length === 0 ? 'اضغط الحروف بالترتيب لتكوّن الكلمة.' : null),
+          progress(i, words.length),
+          h('p', { class: 'clue' }, 'التلميح: ' + item.hint + ' (' + n + ' حروف)'),
+          h('div', { class: 'slots' + (done ? ' ok' : full ? ' no' : '') }, slotEls),
+          h('div', { class: 'tiles' }, tiles.map(function (t) {
+            return h('button', { class: 'tile', type: 'button', disabled: done || placed.indexOf(t) !== -1,
+              onclick: function () { placed.push(t); draw(); } }, letters[t]);
+          })),
+          status,
+          h('div', { class: 'actions' },
+            done
+              ? h('button', { class: 'btn primary', type: 'button', onclick: function () { next(); } }, last ? 'اعرض النتيجة' : 'الكلمة التالية')
+              : [
+                h('button', { class: 'btn', type: 'button', onclick: function () { placed.length = 0; draw(); } }, 'امسح'),
+                h('button', { class: 'btn', type: 'button', onclick: hint }, 'اكشف حرف (-1 نقطة)'),
+                h('button', { class: 'btn ghost', type: 'button', onclick: function () { skipped = true; next(); } }, 'تخطّي')
+              ])
+        );
+      }
+      function hint() {
+        hints++;
+        var k = 0;
+        while (k < placed.length && letters[placed[k]] === letters[k]) k++;
+        placed.length = k;
+        var t = tiles.filter(function (x) { return placed.indexOf(x) === -1 && letters[x] === letters[k]; })[0];
+        if (t != null) placed.push(t);
+        draw();
+      }
+      draw();
+    }
+    function next() {
+      i++;
+      if (i < words.length) return wordScreen();
+      var best = recordBest('scramble', pts, true, function (v) { return v + ' من ' + MAXP; });
+      mount(root, shareCard({
+        eyebrow: 'نتيجتك في فكّ الحروف',
+        headline: pts + ' من ' + MAXP + ' نقطة',
+        detail: 'حليت ' + solved + ' من ' + words.length + ' كلمات.',
+        best: best,
+        text: 'فكّ الحروف على لمّة\nحليت ' + solved + ' من ' + words.length + ' كلمات وجمعت ' + pts + ' من ' + MAXP + ' نقطة\nجرّب تتفوق عليّ!',
+        again: function () { renderScramble(root); }
+      }));
+    }
+    wordScreen();
+  }
+
+  /* ---------- 4. number guess ---------- */
+  function parseNum(s) {
+    s = String(s).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+    return /^\s*\d+\s*$/.test(s) ? parseInt(s, 10) : NaN;
+  }
+  function renderGuess(root) {
+    var MAX = 7, secret = 1 + Math.floor(Math.random() * 100);
+    var tries = [], msg = 'ابدأ بأي رقم من 1 إلى 100.', msgClass = '', over = false, won = false;
+
+    function temp(diff) { return diff <= 5 ? 'hot' : diff <= 15 ? 'warm' : 'cold'; }
+    var TEMP_TXT = { hot: 'حامي كثير', warm: 'دافي', cold: 'بارد' };
+
+    function draw() {
+      var pips = [];
+      for (var k = 0; k < MAX; k++) pips.push(h('span', { class: 'pip' + (k < tries.length ? ' used' : '') }));
+      var chips = h('ul', { class: 'hist', 'aria-label': 'محاولاتك' }, tries.map(function (n) {
+        return h('li', { class: 'chip ' + temp(Math.abs(n - secret)) }, n + (n === secret ? ' ✓' : n < secret ? ' ↑' : ' ↓'));
+      }));
+      var body;
+      if (!over) {
+        var input = h('input', { id: 'guess-input', type: 'text', inputmode: 'numeric', autocomplete: 'off', 'aria-label': 'رقمك', placeholder: '؟' });
+        body = [
+          h('form', { class: 'gform', onsubmit: function (e) { e.preventDefault(); submit(input.value); } },
+            input, h('button', { class: 'btn primary', type: 'submit' }, 'خمّن')),
+          h('p', { class: 'status ' + msgClass }, msg),
+          tries.length ? chips : null
+        ];
+        mount(root,
+          head('خمّن الرقم · من 1 إلى 100', 'شو الرقم السري؟', tries.length === 0 ? 'عندك 7 محاولات. بعد كل محاولة بقلك إذا الرقم أكبر أو أصغر وقديش قريب.' : null),
+          h('div', { class: 'meta' }, h('span', null, 'المحاولات المتبقية: ' + (MAX - tries.length)), h('span', { class: 'pips' }, pips)),
+          body);
+        input.focus({ preventScroll: true });
+      } else {
+        var n = tries.length;
+        var best = won ? recordBest('guess', n, false, function (v) { return v + ' محاولات'; }) : null;
+        mount(root,
+          h('div', { class: 'meta' }, h('span', null, 'المحاولات: ' + n + ' من ' + MAX)),
+          chips,
+          shareCard({
+            eyebrow: 'نتيجتك في خمّن الرقم',
+            headline: won ? 'عرفته بـ ' + n + ' محاولات' : 'الرقم كان ' + secret,
+            detail: won ? 'الرقم السري كان ' + secret + '.' : 'خلصت المحاولات هالمرة.',
+            best: best,
+            text: won
+              ? 'خمّن الرقم على لمّة\nعرفت الرقم السري (' + secret + ') بـ ' + n + ' محاولات من ' + MAX + '\nبتقدر تعرفه أسرع مني؟'
+              : 'خمّن الرقم على لمّة\nما قدرت أعرف الرقم السري (' + secret + ') هالمرة\nجرّب أنت!',
+            again: function () { renderGuess(root); }
+          }));
+      }
+    }
+    function submit(raw) {
+      var n = parseNum(raw);
+      if (isNaN(n) || n < 1 || n > 100) { msg = 'اكتب رقماً من 1 إلى 100.'; msgClass = 'bad'; return draw(); }
+      if (tries.indexOf(n) !== -1) { msg = 'جربت هذا الرقم من قبل.'; msgClass = 'bad'; return draw(); }
+      tries.push(n);
+      if (n === secret) { over = true; won = true; return draw(); }
+      if (tries.length >= MAX) { over = true; return draw(); }
+      msg = (n < secret ? 'الرقم أكبر' : 'الرقم أصغر') + ' · ' + TEMP_TXT[temp(Math.abs(n - secret))];
+      msgClass = '';
+      draw();
+    }
+    draw();
+  }
+
+  /* ---------- router ---------- */
+  var renderers = { personality: renderPersonality, quiz: renderQuiz, scramble: renderScramble, guess: renderGuess };
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var sections = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.game'), function (s) { sections[s.dataset.game] = s; });
+  var started = {};
+  function route() {
+    var id = location.hash.slice(1);
+    if (!renderers[id]) id = 'personality';
+    Object.keys(sections).forEach(function (k) { sections[k].hidden = k !== id; });
+    tabs.forEach(function (t) {
+      if (t.dataset.game === id) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    if (!started[id]) {
+      started[id] = true;
+      renderers[id](sections[id].querySelector('.panel'));
+    }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+
+</body>
+</html>
